@@ -1,0 +1,234 @@
+{
+  "checkedAt": "2026-12-20T09:15:39.109Z",
+  "results": [
+    {
+      "route": "/",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "interaction": "FAQ accordion, search, empty state, reset",
+      "status": "pass"
+    },
+    {
+      "interaction": "all desktop public/platform navigation and return to brand site",
+      "status": "pass"
+    },
+    {
+      "interaction": "add pet, cross-page selection, new pet empty data, note persistence and isolation, 14-day chart",
+      "status": "pass"
+    },
+    {
+      "interaction": "medical add, detail, escape dismiss, persistence, search",
+      "status": "pass"
+    },
+    {
+      "interaction": "expense add, edit, persistence, delete cancellation/confirmation, month empty state and correct totals",
+      "status": "pass"
+    },
+    {
+      "interaction": "mobile public menu and platform navigation",
+      "status": "pass"
+    },
+    {
+      "interaction": "corrupt and blocked LocalStorage fallback",
+      "status": "pass"
+    }
+  ],
+  "runtimeErrors": []
+}
