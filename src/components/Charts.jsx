@@ -1,26 +1,42 @@
-import { useId } from 'react'
+import { useId, useState } from 'react'
 import { money, categories, categoryColors } from '../data/seed'
+import { metrics, sumExpenses } from '../data/model'
 
-export function LineChart({ data, field = 'heart', color = '#3c9856', unit = 'bpm', compact = false }) {
+export function LineChart({ data = [], field = 'heart', color, unit, compact = false, label, currency = false }) {
   const id = useId().replaceAll(':', '')
-  const values = data.map(d => d[field])
-  const low = field === 'temp' ? 37.5 : 60
-  const high = field === 'temp' ? 39 : 100
+  const [hovered, setHovered] = useState(null)
+  const metric = metrics[field]
+  const title = label || metric?.label || '支出'
+  const chartColor = color || metric?.color || '#3c9856'
+  const chartUnit = unit ?? metric?.unit ?? 'NT$'
+  const values = data.map(d => d[field]).filter(Number.isFinite)
+  if (!values.length) return <div className="chart-empty">尚無資料</div>
+  const min = Math.min(...values), max = Math.max(...values)
+  const pad = Math.max((max - min) * .2, max === 0 ? 1 : max * .05)
+  const low = currency || field === 'activity' ? 0 : Math.max(0, min - pad)
+  const high = max + pad
   const width = 560, height = compact ? 150 : 205
-  const left = 35, right = width - 15, top = 15, bottom = height - 30
-  const points = values.map((v, i) => [left + i * (right - left) / Math.max(1, values.length - 1), bottom - (v - low) / (high - low) * (bottom - top)])
-  const line = points.map(p => p.join(',')).join(' ')
-  return <div className="line-chart"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`模擬${field === 'temp' ? '體溫' : '心率'}趨勢，${values.length}天，最新數值 ${values.at(-1)} ${unit}`}>
-    <defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity=".2" /><stop offset="100%" stopColor={color} stopOpacity="0" /></linearGradient></defs>
-    {[0, 1, 2, 3].map(i => <g key={i}><line x1={left} y1={top + i * (bottom - top) / 3} x2={right} y2={top + i * (bottom - top) / 3} stroke="#e8ece5" strokeDasharray="4 5" /><text x={left - 8} y={top + i * (bottom - top) / 3 + 4} textAnchor="end">{field === 'temp' ? (high - i * (high - low) / 3).toFixed(1) : Math.round(high - i * (high - low) / 3)}</text></g>)}
-    <polygon points={`${left},${bottom} ${line} ${right},${bottom}`} fill={`url(#${id})`} /><polyline points={line} fill="none" stroke={color} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-    {points.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r="4" fill="white" stroke={color} strokeWidth="2"><title>{data[i].date}：{values[i]} {unit}</title></circle>{(data.length <= 7 || i % 2 === 0 || i === data.length - 1) && <text x={x} y={height - 6} textAnchor="middle">{data[i].label}</text>}</g>)}
-  </svg></div>
+  const left = currency ? 54 : 40, right = width - 18, top = 17, bottom = height - 31
+  const points = data.map((d, i) => Number.isFinite(d[field]) ? { x: data.length === 1 ? (left + right) / 2 : left + i * (right - left) / (data.length - 1), y: bottom - (d[field] - low) / (high - low) * (bottom - top), record: d, i } : null)
+  const finite = points.filter(Boolean)
+  let previous = false
+  const line = points.map(p => { if (!p) { previous = false; return '' } const command = previous ? 'L' : 'M'; previous = true; return `${command}${p.x},${p.y}` }).join(' ')
+  const active = hovered === null ? null : points[hovered]
+  const format = v => currency ? money(v) : `${v} ${chartUnit}`
+  const axis = v => currency && v >= 10000 ? `${Number((v / 10000).toFixed(1))}萬` : String(Number(v.toFixed(field === 'temp' || field === 'weight' ? 1 : 0)))
+  return <div className="line-chart interactive-chart" onMouseLeave={() => setHovered(null)}><svg viewBox={`0 0 ${width} ${height}`} role="group" aria-label={`${title}趨勢，共 ${finite.length} 筆，最新數值 ${format(finite.at(-1).record[field])}`} onKeyDown={e => { if (e.key === 'Escape') setHovered(null) }}>
+    <defs><linearGradient id={`fill-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={chartColor} stopOpacity=".16" /><stop offset="100%" stopColor={chartColor} stopOpacity="0" /></linearGradient></defs>
+    {[0, 1, 2, 3].map(i => <g key={i}><line x1={left} y1={top + i * (bottom - top) / 3} x2={right} y2={top + i * (bottom - top) / 3} stroke="#e8ece5" strokeDasharray="4 5" /><text x={left - 9} y={top + i * (bottom - top) / 3 + 4} textAnchor="end">{axis(high - i * (high - low) / 3)}</text></g>)}
+    {finite.length === points.length && finite.length > 1 && <polygon points={`${finite[0].x},${bottom} ${finite.map(p => `${p.x},${p.y}`).join(' ')} ${finite.at(-1).x},${bottom}`} fill={`url(#fill-${id})`} />}
+    <path d={line} fill="none" stroke={chartColor} strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
+    {finite.map(p => <g key={`${p.record.date}-${p.i}`}><circle className="chart-point" cx={p.x} cy={p.y} r="5" fill="white" stroke={chartColor} strokeWidth="2" tabIndex="0" role="button" aria-label={`${p.record.date} ${title} ${format(p.record[field])}`} aria-describedby={active?.i === p.i ? `tooltip-${id}` : undefined} onMouseEnter={() => setHovered(p.i)} onFocus={() => setHovered(p.i)} onBlur={() => setHovered(null)} onClick={() => setHovered(p.i)} onKeyDown={e => { if (['Enter', ' '].includes(e.key)) { e.preventDefault(); setHovered(p.i) } }}><title>{p.record.date}：{format(p.record[field])}</title></circle></g>)}
+    {data.map((d, i) => (data.length <= 7 || i % Math.ceil(data.length / 6) === 0 || i === data.length - 1) && <text key={`${d.date}-${i}`} x={data.length === 1 ? (left + right) / 2 : left + i * (right - left) / (data.length - 1)} y={height - 6} textAnchor="middle">{d.label || d.date.slice(5)}</text>)}
+  </svg>{active && <div className="chart-tooltip" id={`tooltip-${id}`} role="tooltip" style={{ left: `clamp(65px, ${active.x / width * 100}%, calc(100% - 65px))`, top: `${active.y / height * 100}%` }}><span>{active.record.date}</span><strong>{title} {format(active.record[field])}</strong></div>}</div>
 }
-export function ExpenseChart({ expenses, small = false }) {
-  const total = expenses.reduce((sum, e) => sum + e.amount, 0)
-  const slices = categories.map((category, i) => ({ category, color: categoryColors[i], amount: expenses.filter(e => e.category === category).reduce((s, e) => s + e.amount, 0) })).filter(s => s.amount > 0)
+export function ExpenseChart({ expenses, small = false, caption = '本月合計' }) {
+  const total = sumExpenses(expenses)
+  const slices = categories.map((category, i) => ({ category, color: categoryColors[i], amount: sumExpenses(expenses.filter(e => e.category === category)) })).filter(s => s.amount > 0)
   let start = 0
   const stops = slices.map(s => { const from = start; start += s.amount / total * 100; return `${s.color} ${from}% ${start}%` }).join(', ')
-  return <div className={`expense-chart ${small ? 'expense-chart-small' : ''}`}><div className="donut" style={{ background: total ? `conic-gradient(${stops})` : '#e8ece5' }} role="img" aria-label={total ? `分類支出：${slices.map(s => `${s.category} ${money(s.amount)}`).join('，')}` : '尚無支出'}><div><span>本月合計</span><strong>{money(total)}</strong></div></div><div className="chart-legend">{slices.length ? slices.map(s => <div key={s.category}><span><i style={{ background: s.color }} />{s.category}</span><strong>{money(s.amount)}</strong><small>{(s.amount / total * 100).toFixed(1)}%</small></div>) : <p>目前月份尚無支出紀錄</p>}</div></div>
+  return <div className={`expense-chart ${small ? 'expense-chart-small' : ''}`}><div className="donut" style={{ background: total ? `conic-gradient(${stops})` : '#e8ece5' }} role="img" aria-label={total ? `分類支出：${slices.map(s => `${s.category} ${money(s.amount)}`).join('，')}` : '尚無支出'}><div><span>{caption}</span><strong>{money(total)}</strong></div></div><div className="chart-legend">{slices.length ? slices.map(s => <div key={s.category}><span><i style={{ background: s.color }} />{s.category}</span><strong>{money(s.amount)}</strong><small>{(s.amount / total * 100).toFixed(1)}%</small></div>) : <p>目前篩選條件下尚無支出紀錄</p>}</div></div>
 }

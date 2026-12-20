@@ -1,37 +1,54 @@
-import { useState } from 'react'
-import { HeartPulse, Thermometer, Activity, Plus, CalendarDays, NotebookPen, Check } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { HeartPulse, Thermometer, Activity, Plus, NotebookPen, Scale } from 'lucide-react'
 import { usePets } from '../data/store'
-import { healthSeries, localDate } from '../data/seed'
-import { AppHeading, Avatar, Notice, Modal, Field, SubmitRow, EmptyState, TextLink } from '../components/UI'
+import { localDate } from '../data/seed'
+import { byDate, dailySeries, daysBefore, metrics, isDate } from '../data/model'
+import { AppHeading, Notice, EmptyState, TextLink } from '../components/UI'
+import { HealthForm, NoteForm, PetForm, Feedback, PetProfile, RecordActions, ConfirmDelete } from '../components/RecordForms'
 import { LineChart } from '../components/Charts'
 
 export default function Health() {
-  const { data, activePet, add } = usePets()
-  const [range, setRange] = useState(7)
-  const [adding, setAdding] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const demo = ['afei', 'mochi'].includes(activePet.id)
-  const series = healthSeries(activePet.id, range)
-  const avg = field => series.reduce((s, d) => s + d[field], 0) / series.length
-  const notes = data.notes.filter(n => n.petId === activePet.id).sort((a, b) => b.date.localeCompare(a.date))
-  const age = Math.max(0, Math.floor((new Date() - new Date(`${activePet.birthday}T00:00:00`)) / (365.2425 * 86400000)))
-  function saveNote(e) {
-    e.preventDefault()
-    const values = Object.fromEntries(new FormData(e.currentTarget))
-    if (!values.text.trim()) return
-    add('notes', { ...values, text: values.text.trim(), petId: activePet.id })
-    setAdding(false)
-    setSaved(true)
-  }
+  const { data, activePet, selectPet, remove } = usePets()
+  const [range, setRange] = useState('7')
+  const [from, setFrom] = useState(daysBefore(29))
+  const [to, setTo] = useState(localDate())
+  const [direction, setDirection] = useState('desc')
+  const [dialog, setDialog] = useState(null)
+  const [deleting, setDeleting] = useState(null)
+  const [message, setMessage] = useState('')
+  const [page, setPage] = useState(1)
+  const health = data.health.filter(h => h.petId === activePet.id)
+  const start = range === 'all' ? '' : range === 'custom' ? from : daysBefore(Number(range) - 1)
+  const end = range === 'custom' ? to : localDate()
+  const invalidRange = range === 'custom' && (!isDate(from) || !isDate(to) || from > to)
+  const records = invalidRange ? [] : byDate(health.filter(h => (!start || h.date >= start) && h.date <= end), direction)
+  const series = dailySeries(records)
+  const notes = byDate(data.notes.filter(n => n.petId === activePet.id))
+  const pages = Math.max(1, Math.ceil(records.length / 10))
+  const safePage = Math.min(page, pages)
+  useEffect(() => setPage(1), [activePet.id, range, from, to, direction])
+  function saved(text, record) { setDialog(null); setMessage(text); if (record?.petId) { selectPet(record.petId); setRange('all'); setPage(1) } }
+  function setPreset(value) { setRange(value); if (value === 'custom') { setFrom(activePet.birthday > daysBefore(29) ? activePet.birthday : daysBefore(29)); setTo(localDate()) } }
+  const iconFor = { weight: Scale, heart: HeartPulse, temp: Thermometer, activity: Activity }
   return <>
-    <AppHeading eyebrow="HEALTH & EVERYDAY WELLBEING" title="看見牠，每一天的變化。" description="把數據與觀察放在一起，慢慢了解毛孩的日常。" action={<button className="button" onClick={() => setAdding(true)}><Plus size={17} />新增照護筆記</button>} />
-    {saved && <p className="success-message" role="status"><Check size={17} />照護筆記已儲存。</p>}
-    <section className="panel health-pet-profile"><Avatar pet={activePet} large /><div><span className="eyebrow">MY LITTLE COMPANION</span><h2>{activePet.name}<span className="tag">{activePet.species}</span></h2><p>{activePet.breed} · {activePet.gender} · {age} 歲 · {activePet.weight} kg</p><span className="muted"><CalendarDays size={14} />生日 {activePet.birthday}</span></div><span className={`profile-status ${demo ? '' : 'neutral'}`}>{demo ? '● 模擬數據展示' : '○ 尚無量測資料'}</span></section>
-    <Notice>圖表使用模擬資料，尚未連接智慧裝置；健康資訊供介面展示，不提供診斷。</Notice>
-    <div className="health-toolbar"><h2>健康趨勢<span className="muted">{series[0].date} — {series.at(-1).date}</span></h2><div className="segmented" aria-label="趨勢日期範圍">{[7, 14].map(days => <button key={days} aria-pressed={range === days} className={range === days ? 'active' : ''} onClick={() => setRange(days)}>最近 {days} 天</button>)}</div></div>
-    <section className="stats-grid">{[[HeartPulse, '平均心率', demo ? avg('heart').toFixed(0) : '—', 'bpm'], [Thermometer, '平均體溫', demo ? avg('temp').toFixed(1) : '—', '°C'], [Activity, '每日活動', demo ? avg('activity').toFixed(0) : '—', '分鐘']].map(([Icon, title, value, unit]) => <article key={title} className="stat-card"><span className="stat-icon"><Icon size={23} /></span><div><span>{title}</span><strong>{value}<small>{unit} · {demo ? '模擬平均' : '尚無資料'}</small></strong></div></article>)}</section>
-    {demo ? <><div className="health-charts"><section className="panel"><div className="panel-heading"><h2><HeartPulse size={19} />心率趨勢</h2><span className="muted">bpm</span></div><LineChart data={series} /></section><section className="panel"><div className="panel-heading"><h2><Thermometer size={19} />體溫趨勢</h2><span className="muted">°C</span></div><LineChart data={series} field="temp" color="#c09a36" unit="°C" /></section></div><section className="panel activity-panel"><div className="panel-heading"><div><h2><Activity size={19} />每天動一動</h2><p>每日模擬活動時間（分鐘）</p></div></div><div className="activity-bars" role="img" aria-label={`模擬活動紀錄：${series.map(d => `${d.label} ${d.activity} 分鐘`).join('，')}`}>{series.map(day => <div key={day.date}><span>{day.activity}</span><i style={{ height: `${day.activity / 45 * 100}px` }} /><small>{day.label}</small></div>)}</div></section></> : <section className="panel"><EmptyState title="還沒有健康量測資料" description="目前尚未提供裝置串接。你可以先用照護筆記，記錄食慾、精神與活動觀察。" action={<button className="button button-secondary" onClick={() => setAdding(true)}>留下第一則觀察</button>} /></section>}
-    <section className="panel"><div className="panel-heading"><div><h2><NotebookPen size={19} />照護筆記</h2><p>數字之外，也留下你觀察到的小事。</p></div><span className="muted">{notes.length} 則紀錄</span></div>{notes.length ? <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><time>{note.date}</time><p>{note.text}</p></article>)}</div> : <EmptyState title="今天的牠，過得怎麼樣？" description="記下飲食、精神或玩耍的小變化。" />}</section><div className="health-bottom-link"><TextLink to="/app/medical">查看{activePet.name}的醫療紀錄</TextLink></div>
-    {adding && <Modal title={`留下${activePet.name}的照護筆記`} onClose={() => setAdding(false)}><form className="form-grid" onSubmit={saveNote}><Field label="觀察日期 *" wide><input name="date" type="date" required defaultValue={localDate()} max={localDate()} min={activePet.birthday} /></Field><Field label="今天觀察到什麼？ *" wide><textarea name="text" onInput={e => e.target.setCustomValidity(e.target.value.trim() ? "" : "請填寫觀察內容。")} required maxLength="1000" rows="5" placeholder="例如：今天食慾不錯，下午一起玩了十分鐘。" /></Field><SubmitRow onClose={() => setAdding(false)} /></form></Modal>}
+    <AppHeading eyebrow="HEALTH & EVERYDAY WELLBEING" title="看見牠，每一天的變化。" description="把數據與觀察放在一起，慢慢了解毛孩的日常。" action={<button className="button" onClick={() => setDialog({ kind: 'health' })}><Plus size={17} />新增健康紀錄</button>} />
+    <Feedback message={message} />
+    <PetProfile pet={activePet} health={health} onEdit={() => setDialog({ kind: 'pet' })} />
+    <Notice>示範與手動記錄僅供照護整理，不作為醫療診斷。未量測的項目會保持空白，不會自行判定「健康正常」。</Notice>
+    <div className="health-toolbar"><h2>健康趨勢<span className="muted">{range === 'all' ? '全部歷史紀錄' : `${start} — ${end}`}</span></h2><label className="filter-select range-select"><span>健康日期範圍</span><select value={range} onChange={e => setPreset(e.target.value)}><option value="7">最近 7 天</option><option value="14">最近 14 天</option><option value="30">最近 30 天</option><option value="all">全部歷史</option><option value="custom">自訂日期</option></select></label></div>
+    {range === 'custom' && <div className="panel date-range-fields"><label className="filter-select"><span>健康開始日期</span><input type="date" value={from} onChange={e => setFrom(e.target.value)} max={to || localDate()} /></label><label className="filter-select"><span>健康結束日期</span><input type="date" value={to} onChange={e => setTo(e.target.value)} min={from} max={localDate()} /></label>{invalidRange && <p className="form-error" role="alert">請填寫有效日期，開始日期不可晚於結束日期。</p>}</div>}
+    <section className="stats-grid health-stats">{Object.entries(metrics).map(([key, metric]) => {
+      const values = records.map(r => r[key]).filter(Number.isFinite)
+      const value = values.length ? (values.reduce((s, v) => s + v, 0) / values.length).toFixed(key === 'heart' || key === 'activity' ? 0 : 2).replace(/\.00$/, '') : null
+      const Icon = iconFor[key]
+      return <article className="stat-card" key={key}><span className="stat-icon"><Icon size={22} /></span><div><span>區間平均{metric.label}</span><strong className={value === null ? 'no-value' : ''}>{value === null ? '尚無資料' : value}<small>{value !== null && `${metric.unit} · `}{values.length} 筆數據</small></strong></div></article>
+    })}</section>
+    {records.length ? <div className="health-charts">{Object.entries(metrics).map(([key, metric]) => { const Icon = iconFor[key]; return <section className="panel" key={key}><div className="panel-heading"><h2><Icon size={19} />{metric.label}趨勢</h2><span className="muted">{metric.unit}</span></div><LineChart data={series} field={key} /><p className="chart-help">滑鼠移至圓點、鍵盤聚焦或點選圓點，查看日期與數值。</p></section> })}</div> : <section className="panel"><EmptyState title="尚無資料" description={health.length ? '此日期範圍內沒有健康紀錄，試試全部歷史。' : '還沒有健康量測紀錄。量測後可新增數據，也可以先留下照護筆記。'} action={<button className="button button-secondary" onClick={() => setDialog({ kind: 'health' })}>新增健康紀錄</button>} /></section>}
+    <section className="panel"><div className="panel-heading"><div><h2>健康紀錄明細</h2><p>依所選日期範圍顯示，沒有量測的欄位保留空白。</p></div><label className="filter-select compact-filter"><span>健康日期排序</span><select value={direction} onChange={e => setDirection(e.target.value)}><option value="desc">日期由新到舊</option><option value="asc">日期由舊到新</option></select></label></div>{records.length ? <><div className="health-history">{records.slice((safePage - 1) * 10, safePage * 10).map(record => <article key={record.id} className="health-history-card"><div className="history-card-top"><time>{record.date}</time><span className="tag">{record.source === 'demo' ? '示範資料' : '手動記錄'}</span></div><dl>{Object.entries(metrics).map(([key, metric]) => <div key={key}><dt>{metric.label}</dt><dd>{record[key] === null ? '尚無資料' : `${record[key]} ${metric.unit}`}</dd></div>)}</dl><RecordActions label={`${record.date}健康紀錄`} onEdit={() => setDialog({ kind: 'health', record })} onDelete={() => setDeleting({ collection: 'health', record, label: `${record.date} 健康紀錄` })} /></article>)}</div><div className="pagination"><span role="status">共 {records.length} 筆 · 第 {safePage} / {pages} 頁</span><div><button disabled={safePage === 1} onClick={() => setPage(safePage - 1)}>上一頁</button><button disabled={safePage === pages} onClick={() => setPage(safePage + 1)}>下一頁</button></div></div></> : <p className="chart-empty">尚無資料</p>}</section>
+    <section className="panel"><div className="panel-heading"><div><h2><NotebookPen size={19} />飼主觀察筆記</h2><p>{activePet.name}的全部日常觀察，共 {notes.length} 則。</p></div><button className="text-link" onClick={() => setDialog({ kind: 'note' })}><Plus size={15} />新增照護筆記</button></div>{notes.length ? <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><time>{note.date}</time><p>{note.text}</p><RecordActions label={`${note.date}照護筆記`} onEdit={() => setDialog({ kind: 'note', record: note })} onDelete={() => setDeleting({ collection: 'notes', record: note, label: note.text.slice(0, 35) })} /></article>)}</div> : <EmptyState title="還沒有觀察筆記" description="記下飲食、精神或玩耍的小變化。" />}</section><div className="health-bottom-link"><TextLink to="/app/medical">查看{activePet.name}的醫療紀錄</TextLink></div>
+    {dialog?.kind === 'health' && <HealthForm record={dialog.record} defaultPetId={activePet.id} onClose={() => setDialog(null)} onSaved={saved} />}
+    {dialog?.kind === 'note' && <NoteForm record={dialog.record} defaultPetId={activePet.id} onClose={() => setDialog(null)} onSaved={saved} />}
+    {dialog?.kind === 'pet' && <PetForm record={activePet} onClose={() => setDialog(null)} onSaved={saved} />}
+    {deleting && <ConfirmDelete label={deleting.label} onClose={() => setDeleting(null)} onConfirm={() => { remove(deleting.collection, deleting.record.id); setDeleting(null); setMessage('紀錄已刪除，統計已更新。') }} />}
   </>
 }

@@ -1,81 +1,91 @@
 # Finpet｜一站式寵物管理平台
 
-第一階段：品牌官網與寵物管理體驗平台。使用 React、React Router、Vite 與一般 CSS 的 Flexbox、Grid、RWD；圖表使用可隨資料更新的 SVG 趨勢圖與 CSS 圓環圖。
+已完成第一階段八頁官網與第二階段平台核心功能。沿用原有 React、React Router、Vite、Flexbox／Grid、品牌配色、共用版型與 RWD，沒有重新製作網站。Logo 保留先前移除黃色圓點的版本。
 
-本專案獨立建立在 `finpet` 資料夾，未修改相鄰的 Code Garden 學習網站。
+## 啟動與建置
 
-## 開啟網站
-
-在本資料夾執行：
+在此資料夾雙擊 `啟動Finpet.cmd`，或執行：
 
 ```sh
 npm ci
 npm run dev
 ```
 
-開啟 http://127.0.0.1:5174/ 。亦可雙擊 `啟動Finpet.cmd` 啟動；首次需要 Node.js 與可下載 npm 套件的網路。關閉終端機或按 Ctrl+C 可以停止網站。
+網站：http://127.0.0.1:5174/ 。啟動檔使用 Windows CRLF 換行與 ASCII 指令，會沿用已啟動的 Finpet，避免重複啟動或更換連接埠。啟動網站的視窗需要保持開啟。
 
 ```sh
 npm run build
 npm run preview
+npm test
 ```
 
-正式輸出在 `dist/`，預覽網址是 http://127.0.0.1:4174/ 。不同連接埠是不同的 LocalStorage 儲存空間。
+`dist/` 為正式輸出，預覽網址是 http://127.0.0.1:4174/ 。不同網址或連接埠使用不同的 LocalStorage，資料不會自動同步。`npm test` 執行九項資料模型測試。
 
 ## 八頁路由
 
 | 網址 | 頁面 | 版型 |
 | --- | --- | --- |
-| `/` | 首頁：主視覺、痛點、功能、步驟、預覽、CTA | BrandLayout |
-| `/features` | 三大功能介紹、情境與產品願景 | BrandLayout |
-| `/about` | 品牌發想、理念、Logo 與發展方向 | BrandLayout |
-| `/faq` | 可搜尋的八題 FAQ 手風琴 | BrandLayout |
-| `/app/dashboard` | 照護總覽、成員、摘要與回診提醒 | PlatformLayout |
-| `/app/health` | 寵物資料、健康趨勢與照護筆記 | PlatformLayout |
-| `/app/medical` | 可搜尋及分類的醫療時間軸與詳情 | PlatformLayout |
-| `/app/expenses` | 月份／寵物／類別篩選、分類圖表與明細 | PlatformLayout |
+| `/` | 首頁 | BrandLayout |
+| `/features` | 功能介紹 | BrandLayout |
+| `/about` | 關於 Finpet | BrandLayout |
+| `/faq` | 可搜尋的 FAQ 手風琴 | BrandLayout |
+| `/app/dashboard` | 寵物照護總覽與快捷操作 | PlatformLayout |
+| `/app/health` | 健康量測、趨勢、歷史與筆記 | PlatformLayout |
+| `/app/medical` | 完整醫療紀錄管理 | PlatformLayout |
+| `/app/expenses` | 支出紀錄、分類與每月統計 | PlatformLayout |
 
-`/app` 會導向照護總覽。其他未知網址顯示 404 頁面。所有頁面使用 BrowserRouter；部署時伺服器必須將不存在的實體檔案導回 `index.html`，才能直接開啟或重新整理子頁。`public/_redirects` 提供 Netlify 的 SPA fallback，`vercel.json` 提供 Vercel 的對應設定。
+`/app` 導向照護總覽，未知網址顯示 404。部署時需要 SPA fallback，讓直接開啟與重新整理子頁能回到 `index.html`；已保留 Netlify 的 `public/_redirects` 與 Vercel 的 `vercel.json`。尚未部署上線。
 
-## 元件與資料流
+## 第二階段功能
 
-- `src/App.jsx`：八頁與巢狀版型路由。
-- `src/components/Layouts.jsx`：官網導覽／頁尾、平台側欄／手機底部導覽、路由標題與捲動處理。
-- `src/components/UI.jsx`：Logo、Avatar、標題、按鈕連結、寵物選單、空白狀態、表單與具 Escape／Tab 焦點處理的 Modal。
-- `src/components/Charts.jsx`：資料驅動的折線圖、支出圓環與分類金額。
-- `src/components/Previews.jsx`：共用平台示意畫面。
-- `src/data/seed.js`：示範寵物、醫療、支出與健康趨勢，支出初始合計為 NT$3,750。
-- `src/data/store.jsx`：React Context、資料格式檢查與 LocalStorage 讀寫；各頁共享寵物選擇與紀錄。
-- `src/pages/`：八個獨立頁面。
-- `src/styles.css`：品牌變數、兩套版型、響應式與 reduced-motion 支援。
+- **總覽**：切換寵物後，基本資料、最新健康紀錄、今日回診提醒、本月支出及近期醫療紀錄同步切換。四個快捷入口可直接開啟新增寵物、健康、醫療與支出表單；另可編輯寵物基本資料。
+- **健康**：體重、心率、體溫與活動時間的新增／編輯／確認刪除；四張各自的折線圖；7／14／30 天、全部歷史、自訂起訖日；歷史排序、分頁；觀察筆記新增／編輯／確認刪除。圓點支援滑鼠 Hover、鍵盤聚焦與點選顯示日期及數值。
+- **醫療**：時間軸、新增／編輯／確認刪除、完整詳情 Modal、所選寵物／所有寵物、類型、日期排序與搜尋。資料包含日期、寵物、院所、原因、診療內容、醫師備註、用藥及下次回診日期。
+- **支出**：新增／編輯／確認刪除、名稱／金額／日期／分類／寵物／備註；月份、寵物與分類篩選；所選月份合計、本月合計、分類圓環圖、6／12 個月折線圖與逐月統計。桌面表格、手機卡片均可操作。
+- **操作體驗**：成功提示、必填與日期驗證、負數金額防止、空狀態、Modal 的 Escape／焦點循環與關閉後返回原入口。
 
-儲存 key 為 `finpet:experience:v1`。切換寵物會更新健康、醫療與總覽；支出有獨立的全寵物篩選。新增醫療與支出後，總覽也會更新。回診提醒根據已儲存的未來回診日期顯示，沒有紀錄時不顯示假提醒。
+分類為飼料與食品、醫療費用、寵物用品、美容清潔及其他支出。金額須大於零，最多兩位小數。日期保存格式統一為 `YYYY-MM-DD`，月份為 `YYYY-MM`；瀏覽器的日期輸入外觀可能依系統語言顯示。
 
-## 已可操作
+## 統一資料與舊資料升級
 
-- 官網與平台的所有導覽、CTA、手機選單。
-- FAQ 展開收合、關鍵字搜尋與清除搜尋。
-- 新增寵物、切換寵物、跨頁與重新整理後保留資料。
-- 健康圖表 7／14 天切換、新增照護筆記。
-- 新增醫療紀錄、查看詳情、類型與關鍵字篩選。
-- 支出新增、編輯、取消刪除與確認刪除；月份、寵物及類別篩選；合計與圖表同步。
-- Modal 支援鍵盤 Escape、Tab 焦點循環與關閉後返回原操作入口。
-- 無資料、無搜尋結果、儲存失敗與格式損壞提示。
+`src/data/store.jsx` 的 React Context 統一保存：
 
-## 展示與尚未串接
+```text
+version: 2
+activeId: 所選寵物 ID
+pets: 寵物基本資料
+health: 日期、寵物、體重／心率／體溫／活動量、來源
+medical: 日期、寵物、類型、院所、原因、診療、備註、用藥、回診
+expenses: 日期、寵物、名稱、金額、分類、備註
+notes: 日期、寵物、觀察內容
+```
 
-心率、體溫與活動量為示範資料，僅阿肥與麻糬顯示；新建立的寵物會顯示尚無量測資料。官網的預覽卡片為固定示範，管理平台的紀錄會隨操作變更。
+保留第一階段的 LocalStorage key：`finpet:experience:v1`；其中 `version` 升為 2，避免換 key 造成舊資料看似消失。首次讀到有效 v1 資料時，會保留原紀錄、補齊新版欄位、轉換舊分類名稱，並將原始內容備份到 `finpet:experience:before-phase2`。已有不同備份時會另存帶時間戳的 key。
 
-沒有後端、會員登入、雲端同步、裝置串接、AI 診斷、生物辨識、區塊鏈／IPFS 或真正的病歷授權分享。這些僅在產品願景中介紹。回診提醒是平台內的日期列表，不會發送系統通知或電子郵件。
+如果舊資料損壞，會顯示警告並先保留原始內容，再載入示範資料；儲存被瀏覽器限制時會顯示未能保存的提示。請勿清除網站資料，否則使用者紀錄與備份都會消失。
 
-資料只在本瀏覽器保存，清除網站資料會失去紀錄。此版本適合用模擬資訊體驗。寵物照片及綠色 Logo 來自使用者提供的 Finpet 素材，以 CSS 裁切原圖片呈現；沒有修改原始素材資料夾。字型使用 Google Fonts，無網路時退回系統字型，不影響功能。
+阿肥與麻糬各有 45 天明確標示的示範健康紀錄，只在首次使用或 v1 升級時建立。新寵物不會自動獲得量測值。沒有資料、未填的指標、已刪除的量測紀錄，均不會被自動補成健康正常。觀察筆記與量測數據分別保存。
 
-## 驗證
+## 元件與原始碼
 
-`verification/results.json` 記錄本次 Chrome 自動化檢查；`verification/` 另有 390px 與 1440px 的八頁截圖。響應式檢查包含 320、390、768、1024、1440px。所有測試使用獨立瀏覽器工作階段，沒有修改使用者實際儲存資料；手機為瀏覽器尺寸模擬，未使用實體手機。
+- `src/App.jsx`、`components/Layouts.jsx`：原有巢狀路由、官網與平台版型。
+- `components/UI.jsx`：Logo、Avatar、共用標題、Modal、表單欄位與空狀態。
+- `components/RecordForms.jsx`：共用寵物／健康／醫療／支出／筆記表單、刪除確認與成功提示。
+- `components/Charts.jsx`：資料驅動 SVG 趨勢圖、數值提示與分類圓環圖。
+- `data/seed.js`：示範資料與基本格式。
+- `data/model.js`：結構驗證、版本升級、日期／年齡、日與月資料彙整。
+- `data/store.jsx`：統一資料更新與 LocalStorage。
+- `pages/`：八頁；四個平台頁共用資料與表單。
+- `styles.css`：保留第一階段品牌樣式；`platform.css` 僅擴充第二階段操作介面。
 
-`scripts/verify.mjs` 可透過 Playwright 重跑。需先啟動網站；測試環境安裝 Playwright，或透過 `PLAYWRIGHT_MODULE` 指定既有套件路徑。Windows 預設使用本機 Chrome，其他環境可用 `CHROME_PATH` 指定瀏覽器執行檔。`FINPET_URL` 可指定測試網址。
+原有寵物照片與綠色 Logo 來自提供的 Finpet 素材，以 CSS 呈現，沒有修改原始海報與 `images/`。字型使用 Google Fonts，沒有網路時退回系統字型。
 
-## 下一階段建議
+## 驗證與限制
 
-先加入寵物與醫療紀錄的編輯、筆記管理、JSON／CSV 匯出入與更完整的日期／空白狀態驗證；再評估會員、雲端資料與正式授權流程。本次僅完成第一階段，未部署到網路。
+第二階段通過九項資料模型測試與 53 組 Chrome 檢查，包含八頁在 320、390、768、1024、1440px 的顯示，以及四頁核心操作。結果在 `verification/phase2/results.json`，390px／1440px 平台截圖也在同資料夾。第一階段的驗證結果保留於 `verification/results.json`。
+
+瀏覽器測試使用隔離的工作階段；測試寵物與紀錄不會寫入使用者平常的瀏覽器。手機測試使用瀏覽器尺寸模擬，未使用實體手機。
+
+`scripts/verify.mjs` 可搭配 Playwright 重跑。測試環境需提供 Playwright，或用 `PLAYWRIGHT_MODULE` 指定其路徑；`FINPET_URL` 可指定網站，`CHROME_PATH` 可指定 Chrome 執行檔。一般開啟網站不需要這些測試工具。
+
+目前沒有後端、會員、雲端同步、智慧裝置、AI 診斷、生物辨識或病歷授權分享。回診提醒僅在平台內呈現，不會發送系統通知。完整驗收對照與尚未開發項目見 `PHASE2.md`。

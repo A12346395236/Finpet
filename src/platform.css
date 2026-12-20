@@ -1,0 +1,61 @@
+/* Phase 2: functional controls that extend the original platform design. */
+.quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.quick-actions>button{display:flex;align-items:center;gap:10px;padding:16px;background:#fcfdf7;border:1px solid #dfe8d4;border-radius:12px;font-size:12px;color:#718b5c;text-align:left;transition:background .2s}
+.quick-actions>button:hover{background:#eaf1df}.quick-actions>button>svg:last-child{margin-left:auto}
+.profile-edit{font-size:11px;min-height:38px;margin-left:auto;padding:8px 13px;gap:7px}
+.health-pet-profile p,.health-pet-profile h2,.welcome-pet>span{overflow-wrap:anywhere}
+.stat-card>div{min-width:0}.stat-card strong{overflow-wrap:anywhere}.stat-card strong.no-value{font-size:16px;line-height:2.3}
+.latest-health-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.latest-health-grid>div{background:#f6f8ef;border-radius:9px;padding:14px}
+.latest-health-grid span{font-size:11px;color:#91a07e}.latest-health-grid strong{display:block;font-size:21px;font-weight:500;color:#5f7b4c;margin-top:5px;overflow-wrap:anywhere}
+.latest-health-grid small{font-size:10px;font-weight:400;margin-left:5px;color:#92a27d}
+.reminders>.reminder-button{display:flex;align-items:center;gap:12px;background:#f7f8f0;border-radius:10px;padding:16px 13px;color:#92a37c;width:100%;text-align:left}
+.reminder-button>svg:last-child{margin-left:auto}.reminder-button:hover{background:#edf3e2}
+.reminder-caption{font-size:11px;color:#8e9c7c;margin-top:18px}
+.record-actions{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:13px;padding-top:9px;border-top:1px solid #e6ecdc}
+.record-actions button{min-height:34px;font-size:11px;gap:6px}.record-actions .delete-link{color:#ad7b6c}.record-actions .delete-link:hover{color:#944f41}
+td .record-actions{border:0;margin:0;padding:0;gap:11px;white-space:nowrap}
+.form-error{color:#a05145!important;background:#fbede6;padding:10px 13px;border-radius:8px;font-size:12px;line-height:1.9}
+.form-help{font-size:11px;color:#8a987b;line-height:1.9}.form-grid .field-wide{min-width:0}
+.health-stats{grid-template-columns:repeat(4,minmax(0,1fr))}.health-stats .stat-card{gap:10px;padding:18px 13px;flex-wrap:wrap}
+.health-stats .stat-card>div>span{font-size:10px}
+.date-range-fields{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}.date-range-fields .filter-select{flex:1;min-width:160px}
+.date-range-fields .form-error{width:100%}.range-select{min-width:150px}
+.health-toolbar{align-items:flex-end}.compact-filter{min-width:140px;font-size:10px}.compact-filter select{min-height:37px;font-size:11px;padding:6px 10px}
+.interactive-chart{position:relative;isolation:isolate}.chart-tooltip{position:absolute;transform:translate(-50%,-115%);background:#2f5139;box-shadow:0 4px 15px #24452b20;border-radius:8px;pointer-events:none;z-index:3;color:#fff;padding:9px 12px;min-width:120px;font-size:11px;white-space:nowrap}
+.chart-tooltip span{display:block;color:#cbdac2;font-size:10px}.chart-tooltip strong{display:block;font-weight:500;font-size:12px;margin-top:3px}
+.chart-point{cursor:pointer;outline-offset:3px}.chart-point:focus{outline:2px solid #b49536}.chart-empty{display:grid;place-items:center;min-height:170px;font-size:13px;color:#94a383;background:#fafbf5;border-radius:10px}
+.chart-help{font-size:10px;color:#98a68a;margin-top:13px}.interactive-chart svg{touch-action:pan-y}
+.health-history{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.health-history-card{border:1px solid #e4ebd9;background:#fafcf5;border-radius:12px;padding:18px;min-width:0}
+.history-card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.history-card-top time{font-size:12px;color:#7c9368}.history-card-top .tag{font-size:9px}
+.health-history-card dl{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-block:17px}.health-history-card dl>div{min-width:0}.health-history-card dt{font-size:10px;color:#91a27e}.health-history-card dd{font-size:13px;margin:5px 0 0;color:#647d50;overflow-wrap:anywhere}
+.pagination{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:22px;font-size:11px;color:#8c9c7a}.pagination>div{display:flex;gap:9px}.pagination button{border:1px solid #dce5d0;padding:7px 12px;border-radius:7px;color:#6e8958;background:#fafcf4;min-height:36px}.pagination button:disabled{opacity:.4;cursor:default}.pagination button:not(:disabled):hover{background:#eaf0de}
+.medical-filters{border-bottom:1px solid #e8eddf;padding-bottom:23px}.medical-filters>.search-field{margin-bottom:18px}.medical-filter-selects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.medical-filter-selects .filter-select{min-width:0}
+.medical-record-tags{display:flex;align-items:center;gap:10px}.medical-record .record-actions{margin-top:6px;border-top:0;padding-top:2px}
+.monthly-stats{margin-top:24px}.monthly-stats h3{font-size:14px;font-weight:500;margin-bottom:15px}.monthly-stats td{padding-block:11px}.monthly-stats .selected-month td{background:#f0f5e6;color:#5b7d46}
+.expense-notes{white-space:pre-wrap;overflow-wrap:anywhere;min-width:100px;max-width:190px;font-size:11px;line-height:1.8}
+.expense-card-notes{font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#879879;margin-top:12px}.expense-chart .donut strong{max-width:92%;overflow-wrap:anywhere;text-align:center;line-height:1.25}
+.chart-legend>div>span{min-width:96px}.chart-legend{min-width:250px}
+.notes-grid .record-actions{border-color:#e9e5ce}.notes-grid .record-actions button{font-size:11px}
+@media(max-width:1250px){.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.health-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.health-stats .stat-card{flex-wrap:nowrap}.chart-legend{min-width:220px}.chart-legend>div>span{min-width:90px}}
+@media(max-width:1024px){.profile-edit{margin-left:0}.health-pet-profile>div{flex:1}.health-pet-profile .profile-edit{margin-left:auto}.health-history{grid-template-columns:1fr}.medical-filter-selects{gap:10px}.medical-filter-selects select{font-size:11px}.chart-legend{min-width:210px}.chart-legend>div{gap:12px}.quick-actions>button{font-size:11px;padding:14px}}
+@media(max-width:760px){
+ .quick-actions{gap:10px;margin-bottom:18px}.quick-actions>button{font-size:11px;gap:8px;padding:15px 12px}.quick-actions>button>svg:first-child{width:18px}.quick-actions>button>svg:last-child{width:13px}
+ .health-pet-profile{display:grid;grid-template-columns:65px minmax(0,1fr);gap:14px;align-items:center}.health-pet-profile>.avatar{grid-column:1;grid-row:1}.health-pet-profile>div{grid-column:2;grid-row:1;min-width:0}.health-pet-profile .profile-edit{grid-column:2;grid-row:2;justify-self:start;font-size:11px;margin:0;min-height:35px;padding:7px 10px;gap:6px}.health-pet-profile h2{flex-wrap:wrap;gap:6px}.health-pet-profile .muted{line-height:1.9;flex-wrap:wrap}
+ .latest-health-grid{gap:10px}.latest-health-grid>div{padding:12px}.latest-health-grid strong{font-size:20px}.latest-health-grid span{font-size:11px}
+ .reminders strong{font-size:12px}.reminders small{font-size:10px}.reminder-caption{font-size:11px}.reminders>a{min-width:0}.reminders>a>span{min-width:0;overflow-wrap:anywhere}
+ .health-stats{gap:10px}.health-stats .stat-card{flex-direction:row;padding:14px 12px;gap:9px}.health-stats .stat-card .stat-icon{width:30px;height:35px}.health-stats .stat-card>div>span{font-size:9px}.health-stats .stat-card strong{font-size:21px}.health-stats .stat-card strong.no-value{font-size:14px}.health-stats .stat-card strong small{font-size:9px}
+ .range-select{min-width:145px}.range-select>span{font-size:10px}.range-select select{min-height:38px;font-size:12px}.date-range-fields{gap:15px}.date-range-fields .filter-select{min-width:100%;width:100%}
+ .compact-filter{min-width:130px}.compact-filter>span{font-size:9px}.compact-filter select{font-size:11px!important;min-height:37px!important}.chart-help{font-size:10px;line-height:1.9}.chart-tooltip{font-size:11px;padding:8px 10px;min-width:118px}.chart-tooltip strong{font-size:11px}
+ .health-history-card{padding:16px}.history-card-top time{font-size:12px}.health-history-card dt{font-size:11px}.health-history-card dd{font-size:13px}.record-actions{gap:19px}.record-actions button{font-size:12px;min-height:38px}
+ .pagination{flex-wrap:wrap;font-size:11px}.pagination>div{margin-left:auto}.pagination button{font-size:11px;padding-inline:12px}
+ .medical-filter-selects{grid-template-columns:1fr;gap:14px}.medical-filters>.search-field input{font-size:12px;min-height:45px}.medical-filter-selects .filter-select{display:grid;grid-template-columns:94px 1fr;align-items:center;gap:8px;font-size:11px}.medical-filter-selects select{font-size:12px;min-height:40px}
+ .medical-record .record-actions{margin-top:9px;border-top:1px solid #e6ecdc;padding-top:9px}.medical-record-tags .muted{font-size:11px}
+ .chart-legend{min-width:0}.chart-legend>div>span{min-width:96px}.chart-legend>div{gap:13px}.chart-legend small{min-width:40px}.chart-legend strong{white-space:nowrap}
+ .expense-chart-small .chart-legend>div>span{min-width:90px}.expense-chart-small .chart-legend>div{gap:9px}
+ .monthly-stats td,.monthly-stats th{font-size:11px;padding-inline:10px}.monthly-stats td{padding-block:12px}.monthly-stats td.align-right{white-space:nowrap}
+ .monthly-trend .panel-heading{flex-wrap:wrap;align-items:flex-end;gap:14px}.monthly-trend .compact-filter{margin-left:auto}.monthly-trend .panel-heading p{max-width:210px}
+ .expense-mobile-panel .record-actions{padding-top:10px;margin-top:15px}.expense-mobile-panel .record-actions button{font-size:12px}.form-error{font-size:12px}.form-help{font-size:11px}
+}
+@media(max-width:380px){.quick-actions>button{font-size:10px;padding-inline:10px;gap:6px}.health-stats .stat-card{gap:7px;padding:12px 9px}.health-stats .stat-card>div>span{font-size:8px}.health-stats .stat-card strong{font-size:18px}.health-stats .stat-icon{width:26px!important}.health-stats .stat-card strong.no-value{font-size:13px}.health-stats .stat-card strong small{font-size:8px}.chart-legend>div{gap:8px}.chart-legend strong{font-size:11px}.chart-legend small{font-size:9px;min-width:34px}.panel-heading .compact-filter{min-width:119px}.panel-heading .compact-filter select{font-size:10px!important}.latest-health-grid strong{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.quick-actions>button{transition:none}}

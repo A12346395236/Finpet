@@ -1,0 +1,23 @@
+{
+  "base": "http://127.0.0.1:5174",
+  "checkedAt": "2026-12-20T13:27:24.152Z",
+  "pages": [
+    {
+      "route": "/app/dashboard",
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "status": "pass"
+    }
+  ],
+  "runtimeErrors": []
+}

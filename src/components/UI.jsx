@@ -35,6 +35,8 @@ export function EmptyState({ title = '還沒有紀錄', description = '從第一
 }
 export function Modal({ title, children, onClose }) {
   const ref = useRef(null)
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
   const id = useId()
   useEffect(() => {
     const previous = document.activeElement
@@ -42,7 +44,7 @@ export function Modal({ title, children, onClose }) {
     const focusable = () => [...dialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => !el.disabled)
     ;(dialog.querySelector('input, select, textarea') || focusable()[0])?.focus()
     function handle(event) {
-      if (event.key === 'Escape') onClose()
+      if (event.key === 'Escape') closeRef.current()
       if (event.key !== 'Tab') return
       const elements = focusable()
       const first = elements[0], last = elements.at(-1)
@@ -53,7 +55,7 @@ export function Modal({ title, children, onClose }) {
     document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handle)
     return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', handle); previous?.focus() }
-  }, [onClose])
+  }, [])
   return <div className="modal-backdrop" onClick={e => { if (e.target === e.currentTarget) onClose() }}><section ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby={id}><div className="modal-title"><h2 id={id}>{title}</h2><button className="icon-button" aria-label="關閉視窗" onClick={onClose}><X size={22} /></button></div>{children}</section></div>
 }
 export function Field({ label, children, wide = false }) {

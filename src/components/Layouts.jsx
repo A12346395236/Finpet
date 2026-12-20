@@ -34,7 +34,7 @@ export function BrandLayout() {
 export function PlatformLayout() {
   const { warning } = usePets()
   return <div className="platform"><a className="skip-link" href="#main-content">跳至主要內容</a><aside className="app-sidebar"><Logo /><span className="sidebar-label">毛孩的日常照護站</span><nav aria-label="管理平台導覽">{appLinks.map(([to, label, Icon]) => <NavLink key={to} to={to}><Icon size={20} />{label}</NavLink>)}</nav><div className="sidebar-care"><PawPrint /><strong>每一筆，都是關心。</strong><p>慢慢記錄，讓陪伴更安心。</p></div><Link to="/" className="back-home"><ArrowLeft size={17} />返回品牌官網</Link></aside>
-    <div className="app-body"><header className="app-topbar"><span><PawPrint size={17} />FINPET CARE SPACE</span><div><span className="demo-badge">體驗模式</span><Link to="/faq"><ShieldCheck size={16} />資料保存說明</Link></div></header><main id="main-content" tabIndex="-1" className="app-main">{warning && <div className="storage-warning" role="status">{warning}</div>}<Outlet /><p className="app-footnote">本平台為互動展示，健康數據為模擬資料；新增紀錄只保存在目前瀏覽器。</p></main></div>
+    <div className="app-body"><header className="app-topbar"><span><PawPrint size={17} />FINPET CARE SPACE</span><div><span className="demo-badge">體驗模式</span><Link to="/faq"><ShieldCheck size={16} />資料保存說明</Link></div></header><main id="main-content" tabIndex="-1" className="app-main">{warning && <div className="storage-warning" role="status">{warning}</div>}<Outlet /><p className="app-footnote">本平台支援示範與手動記錄；資料保存在目前瀏覽器，不提供醫療診斷。</p></main></div>
     <nav className="app-mobile-nav" aria-label="手機平台導覽">{appLinks.map(([to, label, Icon]) => <NavLink key={to} to={to}><Icon size={21} /><span>{label}</span></NavLink>)}<Link to="/"><ArrowLeft size={21} /><span>品牌官網</span></Link></nav>
   </div>
 }
