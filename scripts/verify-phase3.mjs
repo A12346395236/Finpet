@@ -1,0 +1,258 @@
+import { createRequire } from 'node:module'
+import assert from 'node:assert/strict'
+import fs from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { makeSeed, localDate } from '../src/data/seed.js'
+import { STORAGE_KEY, BACKUP_KEY, daysBefore } from '../src/data/model.js'
+const require=createRequire(import.meta.url)
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
+const base=process.env.FINPET_URL || 'http://127.0.0.1:5174'
+const out=new URL('../verification/phase3/',import.meta.url)
+await fs.mkdir(out,{recursive:true})
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
+const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'})
+const page=await context.newPage(), errors=[], results=[]
+page.on('pageerror',e=>errors.push(e.message))
+let stage='photo upload', petId
+const today=localDate()
+const dialog=()=>page.getByRole('dialog').last()
+const stored=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),STORAGE_KEY)
+const open=async route=>{const r=await page.goto(base+route,{waitUntil:'domcontentloaded'});assert.equal(r.status(),200);await page.locator('h1').waitFor()}
+const done=name=>{results.push({test:name,status:'pass'});console.log('PASS '+name)}
+function demoPDF(){const stream='BT /F1 16 Tf 30 160 Td (Finpet demo only. No real medical data.) Tj ET';const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 500 220] /Resources << /Font << /F1 5 0 R >> >> /Contents 4 0 R >>',`<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];let text='%PDF-1.4\n',offsets=[];objects.forEach((o,i)=>{offsets.push(text.length);text+=`${i+1} 0 obj\n${o}\nendobj\n`});const pos=text.length;text+='xref\n0 6\n0000000000 65535 f \n'+offsets.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${pos}\n%%EOF`;return Buffer.from(text)}
+try {
+ await open('/app/dashboard')
+ const png=Buffer.from(await page.evaluate(()=>{const c=document.createElement('canvas');c.width=32;c.height=32;const x=c.getContext('2d');x.fillStyle='#3c9856';x.fillRect(0,0,32,32);return c.toDataURL('image/png').split(',')[1]}),'base64')
+ await page.getByRole('button',{name:'新增寵物',exact:true}).first().click()
+ await dialog().getByLabel('毛孩名字').fill('第三階段小豆')
+ await dialog().getByLabel('生日').fill('2024-01-01')
+ await dialog().getByLabel('基本體重').fill('4')
+ await dialog().getByLabel('上傳寵物頭像').setInputFiles({name:'demo-avatar.png',mimeType:'image/png',buffer:png})
+ await dialog().locator('.uploaded-avatar').waitFor()
+ await dialog().getByRole('button',{name:'建立照護空間'}).click()
+ petId=(await stored()).activeId
+ assert.ok((await stored()).pets.find(p=>p.id===petId).photo.startsWith('data:image/jpeg;base64,'))
+ await page.getByRole('status').filter({hasText:'新的照護空間已建立'}).waitFor()
+ await page.reload()
+ await page.locator('.health-pet-profile .uploaded-avatar').waitFor()
+ done(stage)
+
+ stage='avatar validation and removal'
+ await page.getByRole('button',{name:'編輯基本資料',exact:true}).click()
+ await dialog().getByLabel('上傳寵物頭像').setInputFiles({name:'not-image.svg',mimeType:'image/svg+xml',buffer:Buffer.from('<svg/>')})
+ await dialog().getByRole('alert').filter({hasText:'僅支援'}).waitFor()
+ await dialog().getByRole('button',{name:'移除上傳頭像',exact:true}).click()
+ await dialog().getByRole('button',{name:'儲存基本資料'}).click()
+ assert.equal((await stored()).pets.find(p=>p.id===petId).photo,'')
+ done(stage)
+
+ stage='health notes and date-based weight changes'
+ await open('/app/health')
+ for(const [date,weight,comment] of [[daysBefore(2),'4','起始示範備註'],[today,'4.4','今日示範備註']]){
+  await page.getByRole('button',{name:'新增健康紀錄',exact:true}).first().click()
+  await dialog().getByLabel('記錄日期').fill(date)
+  await dialog().getByLabel('體重（kg）',{exact:true}).fill(weight)
+  await dialog().getByLabel('心率（bpm）',{exact:true}).fill('80')
+  await dialog().getByLabel('體溫（°C）',{exact:true}).fill('38.2')
+  await dialog().getByLabel('健康紀錄備註').fill(comment)
+  await dialog().getByRole('button',{name:'儲存紀錄'}).click()
+ }
+ assert.ok((await page.locator('.weight-change').textContent()).includes('+0.4 kg'))
+ assert.ok((await page.locator('.weight-change').textContent()).includes('+10%'))
+ await page.reload()
+ await page.getByText('今日示範備註',{exact:true}).waitFor()
+ await page.getByLabel('正在照顧').selectOption('afei')
+ assert.equal(await page.getByText('今日示範備註',{exact:true}).count(),0)
+ await page.getByLabel('正在照顧').selectOption(petId)
+ done(stage)
+
+ stage='vaccine, medication and local attachments'
+ await open('/app/medical')
+ await page.getByRole('button',{name:'新增醫療紀錄',exact:true}).click()
+ await dialog().getByLabel('動物醫院名稱').fill('純示範動物醫院')
+ await dialog().getByLabel('就醫原因').fill('第三階段疫苗示範')
+ await dialog().getByLabel('紀錄類型').selectOption('疫苗接種')
+ await dialog().getByLabel('疫苗名稱',{exact:true}).fill('示範疫苗 A')
+ await dialog().getByLabel('劑次／批次備註').fill('示範劑次')
+ await dialog().getByLabel('下次疫苗日期').fill(today)
+ await dialog().getByLabel('下次回診日期').fill(today)
+ await dialog().getByRole('button',{name:'新增一項用藥',exact:true}).click()
+ await dialog().getByLabel('藥品名稱 1').fill('示範用藥 A')
+ await dialog().getByLabel('劑量 1',{exact:true}).fill('示範文字，非醫囑')
+ await dialog().getByLabel('使用頻率 1').fill('僅測試欄位')
+ await dialog().getByLabel('開始日期 1').fill(today)
+ await dialog().getByLabel('結束日期 1').fill(daysBefore(1))
+ await dialog().getByRole('button',{name:'儲存紀錄',exact:true}).click()
+ assert.equal(await dialog().getByLabel('結束日期 1').evaluate(el=>el.validity.rangeUnderflow),true)
+ await dialog().getByLabel('結束日期 1').fill(today)
+ await dialog().getByRole('button',{name:'加入示範附件',exact:true}).click()
+ await dialog().getByLabel('選擇醫療附件').setInputFiles([{name:'demo.pdf',mimeType:'application/pdf',buffer:demoPDF()},{name:'demo.png',mimeType:'image/png',buffer:png}])
+ await dialog().getByText('demo.pdf',{exact:true}).waitFor()
+ assert.equal(await dialog().getByRole('button',{name:'加入示範附件',exact:true}).isDisabled(),true)
+ await dialog().getByRole('button',{name:'儲存紀錄',exact:true}).click()
+ let record=(await stored()).medical.find(m=>m.petId===petId)
+ assert.equal(record.attachments.length,3);assert.equal(record.medications[0].name,'示範用藥 A');assert.equal(record.vaccine.name,'示範疫苗 A')
+ await page.reload()
+ await page.getByRole('tab',{name:'疫苗紀錄',exact:true}).click()
+ assert.equal(await page.locator('.medical-timeline>article').count(),1)
+ await page.getByRole('tab',{name:'用藥紀錄',exact:true}).click()
+ await page.getByRole('searchbox',{name:'搜尋醫療紀錄'}).fill('示範用藥 A')
+ assert.equal(await page.locator('.medical-timeline>article').count(),1)
+ await page.getByRole('button',{name:'查看第三階段疫苗示範詳情'}).click()
+ await dialog().getByText('示範疫苗 A · 示範劑次',{exact:true}).waitFor()
+ done(stage)
+
+ stage='nested attachment preview, download and focus behavior'
+ await dialog().getByRole('button',{name:/Finpet示範附件.png/}).click()
+ assert.equal(await page.getByRole('dialog').count(),2)
+ await dialog().getByRole('img',{name:'Finpet示範附件.png',exact:true}).waitFor()
+ assert.ok((await dialog().getByRole('link',{name:'下載附件'}).getAttribute('href')).startsWith('blob:'))
+ await page.keyboard.press('Escape')
+ assert.equal(await page.getByRole('dialog').count(),1)
+ await dialog().getByRole('button',{name:/demo.pdf/}).click()
+ await dialog().locator('iframe').waitFor()
+ assert.ok((await dialog().getByRole('link',{name:'下載附件'}).getAttribute('download'))==='demo.pdf')
+ await dialog().getByRole('button',{name:'關閉預覽',exact:true}).click()
+ assert.equal(await page.getByRole('dialog').count(),1)
+ done(stage)
+
+ stage='follow-up completion and dashboard synchronization'
+ await dialog().getByRole('button',{name:'標記回診已完成',exact:true}).click()
+ await dialog().getByRole('button',{name:'完成查看',exact:true}).click()
+ await open('/app/dashboard')
+ assert.ok(!(await page.locator('.reminders').textContent()).includes('純示範動物醫院'))
+ await open('/app/medical')
+ await page.getByRole('tab',{name:'回診提醒',exact:true}).click()
+ assert.equal(await page.locator('.medical-timeline>article').count(),0)
+ await page.getByRole('tab',{name:'全部紀錄',exact:true}).click()
+ await page.getByRole('button',{name:'查看第三階段疫苗示範詳情'}).click()
+ await dialog().getByRole('button',{name:'重新啟用回診提醒',exact:true}).click()
+ await dialog().getByRole('button',{name:'完成查看',exact:true}).click()
+ await open('/app/dashboard')
+ assert.ok((await page.locator('.reminders').textContent()).includes('純示範動物醫院'))
+ done(stage)
+
+ stage='expense search, sorting, annual totals and comparisons'
+ await open('/app/expenses')
+ for(const [title,amount,note,date] of [['比較食品甲','100','搜尋標記甲',today],['比較醫療乙','300','搜尋標記乙',today],['前一年紀錄','50', '歷史示範',`${Number(today.slice(0,4))-1}-12-01`]]){
+  await page.getByRole('button',{name:'記一筆支出',exact:true}).click()
+  await dialog().getByLabel('支出名稱').fill(title)
+  await dialog().getByLabel('金額').fill(amount)
+  await dialog().getByLabel('支出備註').fill(note)
+  await dialog().getByLabel('支出日期').fill(date)
+  await dialog().getByRole('button',{name:'儲存支出',exact:true}).click()
+ }
+ await page.getByLabel('查看月份').fill(today.slice(0,7))
+ await page.getByRole('searchbox',{name:'搜尋支出'}).fill('搜尋標記乙')
+ assert.equal(await page.locator('.expense-records tbody tr').count(),1)
+ await page.getByRole('searchbox',{name:'搜尋支出'}).fill('')
+ await page.getByLabel('支出明細排序').selectOption('amount-desc')
+ assert.ok((await page.locator('.expense-records tbody tr').first().textContent()).includes('比較醫療乙'))
+ await page.getByLabel('支出明細排序').selectOption('amount-asc')
+ assert.ok((await page.locator('.expense-records tbody tr').first().textContent()).includes('比較食品甲'))
+ await page.getByLabel('統計年度').selectOption(String(Number(today.slice(0,4))-1))
+ assert.ok((await page.locator('.annual-summary').textContent()).includes('$50'))
+ await page.getByLabel('統計年度').selectOption(today.slice(0,4))
+ assert.ok((await page.locator('.comparison-row').filter({hasText:'阿肥'}).textContent()).includes('$3,500'))
+ assert.ok((await page.locator('.comparison-row').filter({hasText:'第三階段小豆'}).textContent()).includes('$400'))
+ done(stage)
+
+ stage='storage quota failure preserves the existing records'
+ const before=JSON.stringify(await stored())
+ await page.evaluate(key=>{window.__originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k===key)throw new DOMException('quota for test','QuotaExceededError');return window.__originalSetItem.call(this,k,v)}},STORAGE_KEY)
+ await page.getByRole('button',{name:'記一筆支出',exact:true}).click()
+ await dialog().getByLabel('支出名稱').fill('不應保存的紀錄')
+ await dialog().getByLabel('金額').fill('999')
+ await dialog().getByRole('button',{name:'儲存支出',exact:true}).click()
+ await dialog().getByRole('alert').filter({hasText:'原紀錄未變更'}).waitFor()
+ assert.equal(JSON.stringify(await stored()),before)
+ await page.evaluate(()=>{Storage.prototype.setItem=window.__originalSetItem})
+ await dialog().getByRole('button',{name:'取消',exact:true}).click()
+ done(stage)
+
+ stage='advanced UI responsive snapshots'
+ for(const width of [320,390,768,1440]){
+  await page.setViewportSize({width,height:1000})
+  for(const route of ['/app/dashboard','/app/health','/app/medical','/app/expenses','/security']){
+   await open(route)
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,`${width} ${route}`)
+   if(route.endsWith('dashboard')||route.endsWith('health')) {
+    const overlap=await page.locator('.health-pet-profile').evaluate(card=>{const info=card.querySelector(':scope>div:not(.profile-actions)').getBoundingClientRect();const actions=card.querySelector('.profile-actions').getBoundingClientRect();return info.left<actions.right-1&&info.right>actions.left+1&&info.top<actions.bottom-1&&info.bottom>actions.top+1})
+    assert.equal(overlap,false,'profile controls overlap '+width+' '+route)
+   }
+   if([390,1440].includes(width))await page.screenshot({path:fileURLToPath(new URL(`${width}-${route.split('/').at(-1)}.png`,out)),fullPage:true})
+  }
+ }
+ done(stage)
+
+ stage='fingerprint demonstration success, failure, cancellation and unrestricted platform entry'
+ await page.setViewportSize({width:1440,height:1000})
+ await open('/security')
+ await page.getByText(/不會讀取、掃描或驗證指紋/).waitFor()
+ const dataBeforeDemo=JSON.stringify(await stored())
+ await page.getByRole('button',{name:'示範驗證失敗',exact:true}).click()
+ await page.getByRole('status').filter({hasText:'正在播放模擬驗證動畫'}).waitFor()
+ assert.equal(await page.getByRole('button',{name:'示範驗證成功',exact:true}).isDisabled(),true)
+ await page.getByRole('status').filter({hasText:'示範狀態：驗證失敗'}).waitFor()
+ await page.getByRole('button',{name:'示範驗證成功',exact:true}).click()
+ await page.getByRole('status').filter({hasText:'示範狀態：驗證成功'}).waitFor()
+ assert.equal(JSON.stringify(await stored()),dataBeforeDemo)
+ await page.getByRole('button',{name:'示範驗證成功',exact:true}).click()
+ await page.getByRole('button',{name:'停止展示',exact:true}).click()
+ await page.waitForTimeout(1600)
+ await page.getByRole('status').filter({hasText:'選擇要觀看的示範結果'}).waitFor()
+ await page.getByRole('link',{name:'前往平台體驗（不需驗證）',exact:true}).click()
+ assert.equal(new URL(page.url()).pathname,'/app/dashboard')
+ done(stage)
+
+ stage='pet delete confirmation and cascade preserve other pets'
+ await page.getByLabel('正在照顧').selectOption(petId)
+ await page.getByRole('button',{name:'刪除寵物',exact:true}).click()
+ await dialog().getByText('醫療附件',{exact:true}).waitFor()
+ await dialog().getByText(/不會清除先前的版本升級備份/).waitFor()
+ await dialog().getByRole('button',{name:'刪除寵物與所有紀錄'}).click()
+ assert.equal((await stored()).pets.length,3)
+ await dialog().getByRole('button',{name:'保留寵物',exact:true}).click()
+ await page.getByRole('button',{name:'刪除寵物',exact:true}).click()
+ await dialog().getByRole('checkbox',{name:'我了解會一併刪除上述紀錄與附件'}).check()
+ await dialog().getByRole('button',{name:'刪除寵物與所有紀錄'}).click()
+ const after=await stored()
+ assert.equal(after.pets.length,2);assert.equal(after.activeId,'afei')
+ for(const key of ['health','medical','expenses','notes'])assert.ok(after[key].every(r=>r.petId!==petId))
+ assert.equal(after.expenses.reduce((s,e)=>s+e.amount,0),3750)
+ await page.reload();assert.equal((await stored()).pets.length,2)
+ done(stage)
+
+ stage='last pet deletion stays empty and can add a new pet'
+ const emptyContext=await browser.newContext({viewport:{width:390,height:844}})
+ const lastPage=await emptyContext.newPage();lastPage.on('pageerror',e=>errors.push(e.message))
+ const single=makeSeed();single.pets=single.pets.filter(p=>p.id==='afei');for(const key of ['health','medical','expenses','notes'])single[key]=single[key].filter(r=>r.petId==='afei')
+ await lastPage.addInitScript(({key,data})=>{if(!localStorage.getItem('fixture-ready')){localStorage.setItem(key,JSON.stringify(data));localStorage.setItem('fixture-ready','1')}},{key:STORAGE_KEY,data:single})
+ await lastPage.goto(base+'/app/dashboard')
+ await lastPage.getByRole('button',{name:'刪除寵物',exact:true}).click()
+ await lastPage.getByRole('dialog').getByRole('checkbox').check()
+ await lastPage.getByRole('button',{name:'刪除寵物與所有紀錄'}).click()
+ await lastPage.getByRole('heading',{name:'目前沒有寵物資料',exact:true}).waitFor()
+ for(const route of ['/app/dashboard','/app/health','/app/medical','/app/expenses']){await lastPage.goto(base+route);await lastPage.getByRole('heading',{name:'目前沒有寵物資料',exact:true}).waitFor()}
+ assert.equal(await lastPage.evaluate(key=>JSON.parse(localStorage.getItem(key)).pets.length,STORAGE_KEY),0)
+ await lastPage.getByRole('button',{name:'新增寵物',exact:true}).click()
+ await lastPage.getByRole('dialog').getByLabel('毛孩名字').fill('重新開始')
+ await lastPage.getByRole('dialog').getByLabel('生日').fill('2024-01-01')
+ await lastPage.getByRole('dialog').getByLabel('基本體重').fill('2')
+ await lastPage.getByRole('button',{name:'建立照護空間',exact:true}).click()
+ assert.equal(await lastPage.evaluate(key=>JSON.parse(localStorage.getItem(key)).pets.length,STORAGE_KEY),1)
+ await emptyContext.close()
+ done(stage)
+
+ stage='actual asynchronous skeleton state'
+ const lazyContext=await browser.newContext();const lazyPage=await lazyContext.newPage()
+ await lazyPage.route('**/src/pages/Health.jsx',async route=>{await new Promise(r=>setTimeout(r,1200));await route.continue()})
+ await lazyPage.goto(base+'/app/health',{waitUntil:'domcontentloaded'})
+ await lazyPage.getByLabel('正在載入頁面',{exact:true}).waitFor()
+ await lazyPage.getByRole('heading',{name:'看見牠，每一天的變化。',exact:true}).waitFor()
+ await lazyContext.close()
+ done(stage)
+ assert.deepEqual(errors,[])
+ await fs.writeFile(new URL('results.json',out),JSON.stringify({checkedAt:new Date().toISOString(),results,runtimeErrors:errors},null,2))
+ console.log(`PASS: ${results.length} phase 3 groups, no runtime errors`)
+}catch(error){console.error('FAILED at: '+stage);await page.screenshot({path:fileURLToPath(new URL('failure.png',out)),fullPage:true}).catch(()=>{});throw error}finally{await browser.close()}

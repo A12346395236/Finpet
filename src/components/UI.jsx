@@ -8,7 +8,7 @@ export function Logo({ light = false }) {
 }
 export function Avatar({ pet, large = false }) {
   return <span className={`avatar ${large ? 'avatar-lg' : ''} avatar-${pet?.avatar || 'paw'}`}>
-    {['cat', 'dog'].includes(pet?.avatar) ? <img src={pet.avatar === 'cat' ? '/images/health-preview.png' : '/images/pets-preview.png'} alt={`${pet.name}的照片`} /> : <PawPrint aria-hidden="true" />}
+    {pet?.photo ? <img className="uploaded-avatar" src={pet.photo} alt={`${pet.name}的頭像`} /> : ['cat', 'dog'].includes(pet?.avatar) ? <img src={pet.avatar === 'cat' ? '/images/health-preview.png' : '/images/pets-preview.png'} alt={`${pet.name}的照片`} /> : <PawPrint aria-hidden="true" />}
   </span>
 }
 export function ActionLink({ to = '/app/dashboard', children = '開始體驗', secondary = false, className = '' }) {
@@ -44,6 +44,7 @@ export function Modal({ title, children, onClose }) {
     const focusable = () => [...dialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => !el.disabled)
     ;(dialog.querySelector('input, select, textarea') || focusable()[0])?.focus()
     function handle(event) {
+      if ([...document.querySelectorAll('.modal')].at(-1) !== dialog) return
       if (event.key === 'Escape') closeRef.current()
       if (event.key !== 'Tab') return
       const elements = focusable()
@@ -61,8 +62,8 @@ export function Modal({ title, children, onClose }) {
 export function Field({ label, children, wide = false }) {
   return <label className={`field ${wide ? 'field-wide' : ''}`}><span>{label}</span>{children}</label>
 }
-export function SubmitRow({ onClose, text = '儲存紀錄' }) {
-  return <div className="form-actions"><button type="button" className="button button-secondary" onClick={onClose}>取消</button><button type="submit" className="button">{text}<Plus size={16} /></button></div>
+export function SubmitRow({ onClose, text = '儲存紀錄', busy = false }) {
+  return <div className="form-actions"><button type="button" className="button button-secondary" onClick={onClose}>取消</button><button type="submit" className="button" disabled={busy}>{busy ? '檔案處理中…' : text}<Plus size={16} /></button></div>
 }
 export function Notice({ children }) { return <div className="notice"><Heart size={16} aria-hidden="true" /><span>{children}</span></div> }
 export function TextLink({ to, children }) { return <Link className="text-link" to={to}>{children}<ArrowRight size={16} aria-hidden="true" /></Link> }

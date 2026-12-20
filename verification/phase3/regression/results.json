@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-20T13:55:47.394Z",
+  "results": [
+    {
+      "route": "/",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 320,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 768,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/features",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "test": "dashboard switching and pet creation",
+      "status": "pass"
+    },
+    {
+      "test": "dashboard quick health, medical and expense actions",
+      "status": "pass"
+    },
+    {
+      "test": "health partial data, validation, edit and hover values",
+      "status": "pass"
+    },
+    {
+      "test": "health date ranges and historical pagination",
+      "status": "pass"
+    },
+    {
+      "test": "observation notes CRUD and pet isolation",
+      "status": "pass"
+    },
+    {
+      "test": "medical complete details, edit, search and date sorting",
+      "status": "pass"
+    },
+    {
+      "test": "medical delete confirmation and dashboard reminder update",
+      "status": "pass"
+    },
+    {
+      "test": "expense validation, edit, notes persistence and statistics",
+      "status": "pass"
+    },
+    {
+      "test": "expense delete cancel/confirm and selected-pet dashboard total",
+      "status": "pass"
+    },
+    {
+      "test": "health deletion is permanent and empty data is honest",
+      "status": "pass"
+    },
+    {
+      "test": "mobile forms and navigation",
+      "status": "pass"
+    },
+    {
+      "test": "first-stage migration and backup",
+      "status": "pass"
+    },
+    {
+      "test": "existing sample pet with empty measurements and blocked storage",
+      "status": "pass"
+    }
+  ],
+  "runtimeErrors": []
+}

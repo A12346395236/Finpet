@@ -1,0 +1,82 @@
+{
+  "checkedAt": "2026-12-20T14:07:40.061Z",
+  "base": "http://127.0.0.1:5174",
+  "results": [
+    {
+      "route": "/app/dashboard",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/security",
+      "width": 390,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/security",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/health",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/medical",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1440,
+      "status": "pass"
+    },
+    {
+      "route": "/security",
+      "width": 1440,
+      "status": "pass"
+    }
+  ],
+  "runtimeErrors": []
+}

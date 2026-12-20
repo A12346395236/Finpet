@@ -6,7 +6,7 @@ export function makeSeed() {
   const today = localDate()
   const month = today.slice(0, 7)
   return {
-    version: 2,
+    version: 3,
     activeId: 'afei',
     pets: [
       { id: 'afei', name: '阿肥', species: '貓咪', breed: '長毛貓', birthday: '2012-12-10', gender: '女生', weight: '4.8', avatar: 'cat' },
@@ -17,7 +17,7 @@ export function makeSeed() {
       { id: 'm1', petId: 'afei', date: `${month}-08`, type: '健康檢查', clinic: '暖暖動物醫院', reason: '年度健康檢查', notes: '示範紀錄：已完成例行檢查，請依獸醫建議持續觀察日常飲食與活動。', medicine: '無', nextDate: '', },
       { id: 'm2', petId: 'afei', date: `${month}-02`, type: '疫苗接種', clinic: '暖暖動物醫院', reason: '定期疫苗接種', notes: '示範紀錄：接種後觀察精神與食慾。', medicine: '無', nextDate: '', },
       { id: 'm3', petId: 'mochi', date: `${month}-05`, type: '一般門診', clinic: '日和動物診所', reason: '皮膚狀況追蹤', notes: '示範紀錄：記錄皮膚與搔癢變化，回診時與獸醫討論。', medicine: '依醫囑使用外用藥', nextDate: '', },
-    ].map(m => ({ ...m, date: `${month}-${String(Math.min(Number(m.date.slice(-2)), new Date().getDate())).padStart(2, '0')}`, treatment: '示範內容：例行檢查與照護追蹤。' })),
+    ].map(m => ({ ...m, date: `${month}-${String(Math.min(Number(m.date.slice(-2)), new Date().getDate())).padStart(2, '0')}`, treatment: '示範內容：例行檢查與照護追蹤。', followUpDone: false, attachments: [], medications: [], vaccine: { name: '', dose: '', nextDate: '' } })),
     expenses: [
       { id: 'e1', petId: 'afei', date: `${month}-01`, category: '食物', title: '主食罐與乾糧', amount: 2300 },
       { id: 'e2', petId: 'afei', date: `${month}-08`, category: '醫療', title: '年度健康檢查', amount: 1200 },
@@ -29,7 +29,7 @@ export function makeSeed() {
 
 export function makeHealthSeed() {
   return ['afei', 'mochi'].flatMap(petId => healthSeries(petId, 45).map((record, i) => ({
-    ...record, id: `health-demo-${petId}-${record.date}`, petId, source: 'demo',
+    ...record, id: `health-demo-${petId}-${record.date}`, petId, source: 'demo', notes: '',
     weight: Number(((petId === 'afei' ? 4.8 : 3.2) + [0, .1, 0, -.1, 0][i % 5]).toFixed(1)),
   }))).reverse()
 }

@@ -7,7 +7,7 @@ import { daysBefore, STORAGE_KEY, BACKUP_KEY } from '../src/data/model.js'
 const require = createRequire(import.meta.url)
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const base = process.env.FINPET_URL || 'http://127.0.0.1:5174'
-const output = new URL('../verification/phase2/', import.meta.url)
+const output = new URL(process.env.FINPET_REPORT_DIR || '../verification/phase2/', import.meta.url)
 await fs.mkdir(output, { recursive: true })
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true })
 const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' })
@@ -252,7 +252,7 @@ try {
   await migrationPage.goto(base + '/app/health')
   await migrationPage.getByText('第一階段原有筆記', { exact: true }).waitFor()
   const upgraded = await migrationPage.evaluate(({ key, backup }) => ({ current: JSON.parse(localStorage.getItem(key)), backup: JSON.parse(localStorage.getItem(backup)) }), { key: STORAGE_KEY, backup: BACKUP_KEY })
-  assert.equal(upgraded.current.version, 2); assert.equal(upgraded.backup.version, 1)
+  assert.equal(upgraded.current.version, 3); assert.equal(upgraded.backup.version, 1)
   assert.equal(upgraded.current.expenses.reduce((s, e) => s + e.amount, 0), 3750)
   await migrationPage.reload()
   await migrationPage.getByText('第一階段原有筆記', { exact: true }).waitFor()
