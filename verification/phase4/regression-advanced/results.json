@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-21T00:44:44.684Z",
+  "results": [
+    {
+      "test": "photo upload",
+      "status": "pass"
+    },
+    {
+      "test": "avatar validation and removal",
+      "status": "pass"
+    },
+    {
+      "test": "health notes and date-based weight changes",
+      "status": "pass"
+    },
+    {
+      "test": "vaccine, medication and local attachments",
+      "status": "pass"
+    },
+    {
+      "test": "nested attachment preview, download and focus behavior",
+      "status": "pass"
+    },
+    {
+      "test": "follow-up completion and dashboard synchronization",
+      "status": "pass"
+    },
+    {
+      "test": "expense search, sorting, annual totals and comparisons",
+      "status": "pass"
+    },
+    {
+      "test": "storage quota failure preserves the existing records",
+      "status": "pass"
+    },
+    {
+      "test": "advanced UI responsive snapshots",
+      "status": "pass"
+    },
+    {
+      "test": "fingerprint demonstration success, failure, cancellation and unrestricted platform entry",
+      "status": "pass"
+    },
+    {
+      "test": "pet delete confirmation and cascade preserve other pets",
+      "status": "pass"
+    },
+    {
+      "test": "last pet deletion stays empty and can add a new pet",
+      "status": "pass"
+    },
+    {
+      "test": "actual asynchronous skeleton state",
+      "status": "pass"
+    }
+  ],
+  "runtimeErrors": []
+}

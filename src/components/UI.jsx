@@ -1,7 +1,12 @@
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router'
 import { ArrowUpRight, PawPrint, X, Plus, Heart, ArrowRight } from 'lucide-react'
 import { usePets } from '../data/store'
+
+const modalLocks = new Set()
+let rootWasInert = false
+let originalOverflow = ''
 
 export function Logo({ light = false }) {
   return <Link to="/" className={`logo ${light ? 'logo-light' : ''}`} aria-label="Finpet 首頁"><span className="logo-mark"><img src="/images/finpet-logo.png" alt="" /></span><span>Finpet</span></Link>
@@ -31,7 +36,7 @@ export function AppHeading({ eyebrow, title, description, action, showPet = true
   return <div className="app-heading"><div><span className="eyebrow">{eyebrow}</span><h1>{title}</h1><p>{description}</p></div><div className="heading-actions">{showPet && <PetSelector />}{action}</div></div>
 }
 export function EmptyState({ title = '還沒有紀錄', description = '從第一筆紀錄開始，慢慢累積牠的日常。', action }) {
-  return <div className="empty-state"><PawPrint size={30} aria-hidden="true" /><h3>{title}</h3><p>{description}</p>{action}</div>
+  return <div className="empty-state"><span className="empty-illustration" aria-hidden="true"><PawPrint size={30} /></span><h3>{title}</h3><p>{description}</p>{action}</div>
 }
 export function Modal({ title, children, onClose }) {
   const ref = useRef(null)
@@ -41,23 +46,41 @@ export function Modal({ title, children, onClose }) {
   useEffect(() => {
     const previous = document.activeElement
     const dialog = ref.current
-    const focusable = () => [...dialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => !el.disabled)
+    const backdrop = dialog.parentElement
+    const root = document.getElementById('root')
+    const lock = Symbol('modal')
+    if (!modalLocks.size) { rootWasInert = root.inert; originalOverflow = document.body.style.overflow }
+    modalLocks.add(lock)
+    root.inert = true
+    document.body.style.overflow = 'hidden'
+    const focusable = () => [...dialog.querySelectorAll('button, a[href], input, select, textarea, [tabindex="0"]')].filter(el => !el.disabled && el.getClientRects().length)
     ;(dialog.querySelector('input, select, textarea') || focusable()[0])?.focus()
     function handle(event) {
-      if ([...document.querySelectorAll('.modal')].at(-1) !== dialog) return
-      if (event.key === 'Escape') closeRef.current()
+      if ([...document.querySelectorAll('.modal-backdrop:not(.modal-exit-ghost) .modal')].at(-1) !== dialog) return
+      if (event.key === 'Escape') { event.preventDefault(); closeRef.current(); return }
       if (event.key !== 'Tab') return
       const elements = focusable()
       const first = elements[0], last = elements.at(-1)
+      if (!dialog.contains(document.activeElement)) { event.preventDefault(); (event.shiftKey ? last : first)?.focus(); return }
       if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus() }
     }
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
     document.addEventListener('keydown', handle)
-    return () => { document.body.style.overflow = overflow; document.removeEventListener('keydown', handle); previous?.focus() }
+    return () => {
+      modalLocks.delete(lock)
+      if (!modalLocks.size) { root.inert = rootWasInert; document.body.style.overflow = originalOverflow }
+      document.removeEventListener('keydown', handle)
+      if (!backdrop.isConnected && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ghost = backdrop.cloneNode(true)
+        ghost.classList.add('modal-exit-ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true
+        document.body.appendChild(ghost)
+        setTimeout(() => ghost.remove(), 160)
+      }
+      if (previous?.isConnected) previous.focus()
+      else document.getElementById('main-content')?.focus({ preventScroll: true })
+    }
   }, [])
-  return <div className="modal-backdrop" onClick={e => { if (e.target === e.currentTarget) onClose() }}><section ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby={id}><div className="modal-title"><h2 id={id}>{title}</h2><button className="icon-button" aria-label="關閉視窗" onClick={onClose}><X size={22} /></button></div>{children}</section></div>
+  return createPortal(<div className="modal-backdrop" onClick={e => { if (e.target === e.currentTarget) onClose() }}><section ref={ref} className="modal" role="dialog" aria-modal="true" aria-labelledby={id}><div className="modal-title"><h2 id={id}>{title}</h2><button className="icon-button" aria-label="關閉視窗" onClick={onClose}><X size={22} /></button></div>{children}</section></div>, document.body)
 }
 export function Field({ label, children, wide = false }) {
   return <label className={`field ${wide ? 'field-wide' : ''}`}><span>{label}</span>{children}</label>

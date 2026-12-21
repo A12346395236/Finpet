@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { CheckCircle2, AlertCircle, X, LoaderCircle } from 'lucide-react'
 
@@ -12,7 +13,7 @@ export function ToastProvider({ children }) {
     timers.current.set(id, setTimeout(() => dismiss(id), 6000))
   }, [dismiss])
   useEffect(() => () => { timers.current.forEach(clearTimeout); timers.current.clear() }, [])
-  return <ToastContext.Provider value={notify}>{children}<div className="toast-stack" aria-label="操作通知">{toasts.map(toast => <div className={`toast toast-${toast.type}`} role="status" key={toast.id}>{toast.type === 'error' ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}<span>{toast.text}</span><button className="icon-button" aria-label="關閉通知" onClick={() => dismiss(toast.id)}><X size={16} /></button></div>)}</div></ToastContext.Provider>
+  return <ToastContext.Provider value={notify}>{children}{createPortal(<div className="toast-stack" aria-label="操作通知">{toasts.map(toast => <div className={`toast toast-${toast.type}`} role="status" key={toast.id}>{toast.type === 'error' ? <AlertCircle size={20} /> : <CheckCircle2 size={20} />}<span>{toast.text}</span><button className="icon-button" aria-label="關閉通知" onClick={() => dismiss(toast.id)}><X size={16} /></button></div>)}</div>, document.body)}</ToastContext.Provider>
 }
 export const useToast = () => useContext(ToastContext)
 export function useFeedback() {

@@ -1,0 +1,387 @@
+{
+  "checkedAt": "2026-12-21T00:54:36.266Z",
+  "base": "http://127.0.0.1:5175",
+  "results": [
+    {
+      "test": "layout 1440 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1440 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1200 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 1024 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 768 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 480 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 390 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /features",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /about",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /faq",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /security",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /app/dashboard",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /app/health",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /app/medical",
+      "status": "pass"
+    },
+    {
+      "test": "layout 375 /app/expenses",
+      "status": "pass"
+    },
+    {
+      "test": "keyboard navigation, active links and focus indicators",
+      "status": "pass"
+    },
+    {
+      "test": "mobile forms, labels, focus trap, Escape and background isolation",
+      "status": "pass",
+      "forms": 12
+    },
+    {
+      "test": "modal route-unmount cleanup",
+      "status": "pass"
+    },
+    {
+      "test": "responsive chart keyboard tooltip and equivalent numeric table",
+      "status": "pass"
+    },
+    {
+      "test": "independent portfolio demo pet switch, tabs and partial health data",
+      "status": "pass"
+    },
+    {
+      "test": "portfolio medical create/details and expense validation/statistics",
+      "status": "pass"
+    },
+    {
+      "test": "demo anchor, redirect and invalid route recovery",
+      "status": "pass"
+    },
+    {
+      "test": "reduced-motion and animated final values",
+      "status": "pass"
+    }
+  ],
+  "contrast": [
+    {
+      "route": "/",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/features",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/about",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/faq",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/security",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/app/health",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/app/medical",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/app/expenses",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/features",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/about",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/faq",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/security",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/app/dashboard",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/app/health",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/app/medical",
+      "width": 375,
+      "issues": []
+    },
+    {
+      "route": "/app/expenses",
+      "width": 375,
+      "issues": []
+    }
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "reactWarnings": [],
+  "note": "Chrome viewport emulation; no physical-device or screen-reader certification."
+}

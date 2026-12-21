@@ -7,7 +7,7 @@ import { STORAGE_KEY, BACKUP_KEY, daysBefore } from '../src/data/model.js'
 const require=createRequire(import.meta.url)
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const base=process.env.FINPET_URL || 'http://127.0.0.1:5174'
-const out=new URL('../verification/phase3/',import.meta.url)
+const out=new URL(process.env.FINPET_REPORT_DIR || '../verification/phase3/',import.meta.url)
 await fs.mkdir(out,{recursive:true})
 const browser=await chromium.launch({executablePath:process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true})
 const context=await browser.newContext({viewport:{width:1440,height:1000},reducedMotion:'reduce'})

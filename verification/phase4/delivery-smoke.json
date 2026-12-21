@@ -1,0 +1,229 @@
+{
+  "checkedAt": "2026-12-21T00:58:02.665Z",
+  "results": [
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/features",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/about",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/faq",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/security",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/dashboard",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/health",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/medical",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/expenses",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/features",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/about",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/faq",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/security",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/health",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/medical",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:5174",
+      "route": "/app/expenses",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/features",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/about",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/faq",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/security",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/dashboard",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/health",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/medical",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/expenses",
+      "width": 375,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/features",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/about",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/faq",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/security",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/dashboard",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/health",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/medical",
+      "width": 1024,
+      "status": "pass"
+    },
+    {
+      "base": "http://127.0.0.1:4174",
+      "route": "/app/expenses",
+      "width": 1024,
+      "status": "pass"
+    }
+  ],
+  "checks": [
+    "canonical and production routes: 36",
+    "production pet selection persists after reload",
+    "production modal focus/background cleanup"
+  ],
+  "runtimeErrors": [],
+  "consoleErrors": [],
+  "failedResources": []
+}
